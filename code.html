@@ -1,0 +1,336 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MusicFlow — Log In &amp; Sign Up</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-green': '#1DB954',
+        'brand-purple': '#8B5CF6',
+        'light-primary': '#006E2D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1DB954',
+        'light-on-primary-container': '#004118',
+        'light-secondary': '#6B38D4',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#8455EF',
+        'light-on-secondary-container': '#FFFBFF',
+        'light-tertiary': '#A8353E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FF767B',
+        'light-on-tertiary-container': '#730A1B',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF8FE',
+        'light-on-background': '#1B1B1F',
+        'light-surface': '#FBF8FE',
+        'light-surface-dim': '#DCD9DF',
+        'light-surface-bright': '#FBF8FE',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F2F8',
+        'light-surface-container': '#F0EDF2',
+        'light-surface-container-high': '#EAE7ED',
+        'light-surface-container-highest': '#E4E1E7',
+        'light-on-surface': '#1B1B1F',
+        'light-surface-variant': '#D8E7D4',
+        'light-on-surface-variant': '#3D4A3D',
+        'light-outline': '#6D7B6C',
+        'light-outline-variant': '#BCCBB9',
+        'light-inverse-surface': '#303034',
+        'light-inverse-on-surface': '#F3EFF5',
+        'light-inverse-primary': '#53E076',
+        'dark-primary': '#53E076',
+        'dark-on-primary': '#003914',
+        'dark-primary-container': '#1DB954',
+        'dark-on-primary-container': '#004118',
+        'dark-secondary': '#D0BCFF',
+        'dark-on-secondary': '#3C0091',
+        'dark-secondary-container': '#571BC1',
+        'dark-on-secondary-container': '#C4ABFF',
+        'dark-tertiary': '#FFB3B3',
+        'dark-on-tertiary': '#680114',
+        'dark-tertiary-container': '#FF767B',
+        'dark-on-tertiary-container': '#730A1B',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131317',
+        'dark-on-background': '#E4E1E7',
+        'dark-surface': '#131317',
+        'dark-surface-dim': '#131317',
+        'dark-surface-bright': '#39393D',
+        'dark-surface-container-lowest': '#0E0E12',
+        'dark-surface-container-low': '#1B1B1F',
+        'dark-surface-container': '#1F1F23',
+        'dark-surface-container-high': '#2A292E',
+        'dark-surface-container-highest': '#353439',
+        'dark-on-surface': '#E4E1E7',
+        'dark-surface-variant': '#3D4A3D',
+        'dark-on-surface-variant': '#BCCBB9',
+        'dark-outline': '#869585',
+        'dark-outline-variant': '#3D4A3D',
+        'dark-inverse-surface': '#E4E1E7',
+        'dark-inverse-on-surface': '#303034',
+        'dark-inverse-primary': '#006E2D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mona Sans"', 'sans-serif'],
+        'headline': ['"Mona Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col justify-between bg-gradient-to-br from-brand-purple/20 via-light-background dark:via-dark-background to-brand-green/15 p-gutter-md md:p-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Header -->
+    <header class="max-w-5xl w-full mx-auto flex items-center justify-between">
+      <a href="../musicflow-app/MusicFlowApp.html" class="flex items-center gap-gutter-sm">
+        <span class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-green to-brand-purple flex items-center justify-center text-dark-on-primary">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">graphic_eq</span>
+        </span>
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">MusicFlow</span>
+      </a>
+
+      <button type="button" onclick="toggleAuthTheme()" aria-label="Toggle dark and light mode" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+        <span id="auth-theme-icon" class="material-symbols-outlined text-title-md">light_mode</span>
+        <span id="auth-theme-label">Light</span>
+      </button>
+    </header>
+
+    <!-- Centered Glassmorphic Auth Card -->
+    <main class="w-full max-w-md mx-auto my-gutter-xl">
+      <div class="p-gutter-lg md:p-gutter-xl rounded-xl bg-light-surface-container/85 dark:bg-dark-surface-container/85 backdrop-blur-xl border border-light-outline-variant/40 dark:border-dark-outline-variant/30 flex flex-col gap-gutter-lg">
+
+        <!-- Tab Switcher: Log In / Sign Up -->
+        <div class="grid grid-cols-2 p-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high" role="tablist">
+          <button id="tab-login" type="button" role="tab" aria-selected="true" onclick="switchAuthTab(&#39;login&#39;)" class="py-gutter-sm rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg transition-colors duration-state-change">Log In</button>
+          <button id="tab-signup" type="button" role="tab" aria-selected="false" onclick="switchAuthTab(&#39;signup&#39;)" class="py-gutter-sm rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg transition-colors duration-state-change">Sign Up</button>
+        </div>
+
+        <!-- Status Toast -->
+        <div id="auth-feedback" hidden class="p-gutter-md rounded bg-light-primary-container/20 dark:bg-dark-primary-container/20 border border-light-primary dark:border-dark-primary text-light-on-surface dark:text-dark-on-surface font-body text-body-sm"></div>
+
+        <!-- LOGIN FORM -->
+        <form id="form-login" onsubmit="handleAuthSubmit(event, &#39;Logged in successfully! Redirecting to MusicFlow...&#39;)" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Welcome back</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Log in to access your playlists and liked tracks.</p>
+          </div>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Email address</span>
+            <input type="email" required placeholder="alex@musicflow.app" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant focus:border-light-primary dark:focus:border-dark-primary outline-none focus-visible:ring-2 focus-visible:ring-dark-primary font-body text-body-md">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Password</span>
+            <div class="relative flex items-center">
+              <input id="login-password" type="password" required placeholder="Enter your password" class="w-full pl-gutter-md pr-11 py-gutter-sm rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant focus:border-light-primary dark:focus:border-dark-primary outline-none focus-visible:ring-2 focus-visible:ring-dark-primary font-body text-body-md">
+              <button type="button" onclick="togglePasswordVisibility(&#39;login-password&#39;, this)" aria-label="Show password" class="absolute right-gutter-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span class="material-symbols-outlined text-title-md">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <div class="flex items-center justify-between">
+            <label class="inline-flex items-center gap-gutter-xs cursor-pointer">
+              <input type="checkbox" checked class="rounded border-light-outline dark:border-dark-outline text-light-primary-container dark:text-dark-primary-container focus:ring-0">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Remember me</span>
+            </label>
+            <button type="button" onclick="showFeedback(&#39;Password reset link sent to your email address.&#39;)" class="font-label text-label-sm text-light-primary dark:text-dark-primary hover:underline">Forgot password?</button>
+          </div>
+
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full py-gutter-sm rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg hover:scale-105 active:scale-95 transition-transform duration-state-change">
+            Log In to MusicFlow
+          </button>
+        </form>
+
+        <!-- SIGNUP FORM -->
+        <form id="form-signup" hidden onsubmit="handleAuthSubmit(event, &#39;Account created! Welcome to MusicFlow.&#39;)" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Create account</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Start streaming millions of tracks ad-free.</p>
+          </div>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Full Name</span>
+            <input type="text" required placeholder="Alex Rivera" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant focus:border-light-primary dark:focus:border-dark-primary outline-none focus-visible:ring-2 focus-visible:ring-dark-primary font-body text-body-md">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Email address</span>
+            <input type="email" required placeholder="alex@musicflow.app" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant focus:border-light-primary dark:focus:border-dark-primary outline-none focus-visible:ring-2 focus-visible:ring-dark-primary font-body text-body-md">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Password</span>
+            <div class="relative flex items-center">
+              <input id="signup-password" type="password" required placeholder="Create a strong password" class="w-full pl-gutter-md pr-11 py-gutter-sm rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant focus:border-light-primary dark:focus:border-dark-primary outline-none focus-visible:ring-2 focus-visible:ring-dark-primary font-body text-body-md">
+              <button type="button" onclick="togglePasswordVisibility(&#39;signup-password&#39;, this)" aria-label="Show password" class="absolute right-gutter-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span class="material-symbols-outlined text-title-md">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full py-gutter-sm rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg hover:scale-105 active:scale-95 transition-transform duration-state-change">
+            Sign Up Free
+          </button>
+        </form>
+
+        <!-- Divider -->
+        <div class="flex items-center gap-gutter-md">
+          <div class="flex-1 h-px bg-light-outline-variant/40 dark:bg-dark-outline-variant/40"></div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">or continue with</span>
+          <div class="flex-1 h-px bg-light-outline-variant/40 dark:bg-dark-outline-variant/40"></div>
+        </div>
+
+        <!-- Google Login Option -->
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="showFeedback(&#39;Google Sign-In selected — connecting your Google account to MusicFlow...&#39;)" class="w-full inline-flex items-center justify-center gap-gutter-sm py-gutter-sm px-gutter-md rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest transition-colors duration-state-change">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"></path>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"></path>
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"></path>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"></path>
+          </svg>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Continue with Google</span>
+        </button>
+
+      </div>
+    </main>
+
+    <footer class="max-w-5xl w-full mx-auto text-center">
+      <a href="../musicflow-app/MusicFlowApp.html" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">Return to MusicFlow Web Player</a>
+    </footer>
+  </div>
+
+  <script>
+    function toggleAuthTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('auth-theme-icon').textContent = isDark ? 'light_mode' : 'dark_mode';
+      document.getElementById('auth-theme-label').textContent = isDark ? 'Light' : 'Dark';
+    }
+
+    function switchAuthTab(tab) {
+      const isLogin = tab === 'login';
+      document.getElementById('form-login').hidden = !isLogin;
+      document.getElementById('form-signup').hidden = isLogin;
+      document.getElementById('auth-feedback').hidden = true;
+
+      const loginBtn = document.getElementById('tab-login');
+      const signupBtn = document.getElementById('tab-signup');
+      const activeClasses = ['bg-light-primary-container', 'dark:bg-dark-primary-container', 'text-light-on-primary-container', 'dark:text-dark-on-primary-container'];
+      const inactiveClasses = ['text-light-on-surface-variant', 'dark:text-dark-on-surface-variant'];
+
+      if (isLogin) {
+        loginBtn.classList.add(...activeClasses);
+        loginBtn.classList.remove(...inactiveClasses);
+        signupBtn.classList.remove(...activeClasses);
+        signupBtn.classList.add(...inactiveClasses);
+      } else {
+        signupBtn.classList.add(...activeClasses);
+        signupBtn.classList.remove(...inactiveClasses);
+        loginBtn.classList.remove(...activeClasses);
+        loginBtn.classList.add(...inactiveClasses);
+      }
+    }
+
+    function togglePasswordVisibility(inputId, btn) {
+      const input = document.getElementById(inputId);
+      const isPw = input.type === 'password';
+      input.type = isPw ? 'text' : 'password';
+      btn.querySelector('span').textContent = isPw ? 'visibility_off' : 'visibility';
+    }
+
+    function showFeedback(msg) {
+      const box = document.getElementById('auth-feedback');
+      box.textContent = msg;
+      box.hidden = false;
+    }
+
+    function handleAuthSubmit(e, msg) {
+      e.preventDefault();
+      showFeedback(msg);
+    }
+  </script>
+
+
+</body></html>
